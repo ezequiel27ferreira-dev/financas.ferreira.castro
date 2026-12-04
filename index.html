@@ -12,20 +12,14 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>
-/* iPhone, iPad e Safari bloqueiam cookies de terceiros dentro de iframe, e o Google
-   responde "401 - solicitação inválida". Nesses aparelhos o sistema abre direto, sem
-   moldura. Nos demais navegadores continua a tela cheia em iframe, como antes.
-   Testes: acrescente ?direto=1 ao endereço para forçar a abertura direta
-   ou ?moldura=1 para forçar o iframe. */
-var EXEC = 'https://script.google.com/macros/s/AKfycbxKNZs28fsRgvvxRfCVhDLy4p1SuaDhpAhcC57g0rtIMshPUa3Evl6dmJMvocwq2xYGng/exec';
+/* A página abre o app dentro de uma moldura em tela cheia, o que esconde a faixa
+   "Este aplicativo foi criado por um usuário do Google Apps Script".
+   Se algum aparelho não carregar a moldura, acrescente ?direto=1 ao endereço
+   para abrir o app direto no Google (a faixa aparece, mas o app funciona). */
+var EXEC = 'https://script.google.com/macros/s/AKfycbygUEEtVs2209OoQG6z_yzACt5ENIWpKA_v8fYX-cAW77u0qqQduDAepVzSQkznssVkIA/exec';
 (function () {
-  var ua = navigator.userAgent || '';
-  var ios = /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  var safari = /Safari/.test(ua) && !/Chrome|CriOS|FxiOS|EdgiOS|Android/.test(ua);
   var q = location.search || '';
-  var forcaDireto = /[?&]direto=1/.test(q);
-  var forcaMoldura = /[?&]moldura=1/.test(q);
-  window.__ABRIR_DIRETO = forcaDireto || (!forcaMoldura && (ios || safari));
+  window.__ABRIR_DIRETO = /[?&]direto=1/.test(q);
   if (window.__ABRIR_DIRETO) {
     var resto = q.replace(/[?&](direto|moldura)=1/g, '').replace(/^&/, '?');
     location.replace(EXEC + (resto === '?' ? '' : resto) + (location.hash || ''));
@@ -34,7 +28,7 @@ var EXEC = 'https://script.google.com/macros/s/AKfycbxKNZs28fsRgvvxRfCVhDLy4p1Su
 </script>
 <style>
  html, body { margin: 0; padding: 0; height: 100%; background: #2b3a73; overflow: hidden; }
- iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+ iframe { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; border: 0; }
  .abrindo { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
             color: #fff; font: 16px -apple-system, system-ui, sans-serif; }
 </style>
@@ -52,6 +46,6 @@ if (window.__ABRIR_DIRETO) {
   document.body.appendChild(f);
 }
 </script>
-<noscript><meta http-equiv="refresh" content="0;url=https://script.google.com/macros/s/AKfycbxKNZs28fsRgvvxRfCVhDLy4p1SuaDhpAhcC57g0rtIMshPUa3Evl6dmJMvocwq2xYGng/exec"></noscript>
+<noscript><meta http-equiv="refresh" content="0;url=https://script.google.com/macros/s/AKfycbygUEEtVs2209OoQG6z_yzACt5ENIWpKA_v8fYX-cAW77u0qqQduDAepVzSQkznssVkIA/exec"></noscript>
 </body>
 </html>
